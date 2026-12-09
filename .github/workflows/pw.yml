@@ -1,0 +1,16 @@
+name: pw
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          grep -q 'كلمة السر للتجربة' app.js || sed -i 's#lockSub:"#lockSub:"كلمة السر للتجربة: demo · #' app.js
+          node --check app.js
+          git config user.name bot
+          git config user.email bot@example.com
+          git add -A
+          git commit -m pw || true
+          git push
