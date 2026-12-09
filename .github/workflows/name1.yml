@@ -1,0 +1,16 @@
+name: name1
+on: workflow_dispatch
+permissions: {contents: write}
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo 'aW1wb3J0IGlvLCByZQpzID0gaW8ub3BlbignYXBwLmpzJywgZW5jb2Rpbmc9J3V0Zi04JykucmVhZCgpCnMyID0gcy5yZXBsYWNlKCc9Itix2YbYpyInLCAnPSLZh9io2KkiJywgMSkKcHJpbnQoJ2NoYW5nZWQnLCBzMiAhPSBzKQppby5vcGVuKCdhcHAuanMnLCd3JyxlbmNvZGluZz0ndXRmLTgnKS53cml0ZShzMikKdCA9IGlvLm9wZW4oJ2luZGV4Lmh0bWwnLCBlbmNvZGluZz0ndXRmLTgnKS5yZWFkKCkKdCA9IHJlLnN1YihyJ2FwcFwuanNcP3Y9XGQrJywgJ2FwcC5qcz92PTknLCB0KQppby5vcGVuKCdpbmRleC5odG1sJywndycsZW5jb2Rpbmc9J3V0Zi04Jykud3JpdGUodCkKcHJpbnQoJ3Y5JywgdC5jb3VudCgndj05JykpCg==' | base64 -d > /tmp/n.py
+          python3 /tmp/n.py
+          git config user.name bot
+          git config user.email bot@example.com
+          git add -A
+          git commit -m name1 || true
+          git push
