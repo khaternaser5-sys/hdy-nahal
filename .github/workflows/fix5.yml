@@ -1,0 +1,26 @@
+name: fix4
+on: push
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch and push
+        run: |
+          python3 - <<'PY'
+          s=open('app.js',encoding='utf-8').read()
+          a='\\{1F510}'
+          assert a in s
+          s=s.replace(a,'\\u{1F510}')
+          open('app.js','w',encoding='utf-8').write(s)
+          h=open('index.html',encoding='utf-8').read()
+          h=h.replace('app.js?v=13','app.js?v=14')
+          open('index.html','w',encoding='utf-8').write(h)
+          PY
+          git config user.email bot@users.noreply.github.com
+          git config user.name bot
+          git add -A
+          git commit -m "polish: lock hint emoji"
+          git push
